@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackfathom Deeps · Horde dungeon guide</title>
+  <link rel="stylesheet" href="../assets/dungeon.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <a href="../">← WoW: Forever Stuff</a>
+      <h1>Blackfathom Deeps</h1>
+      <p class="muted">Ashenvale · Horde route · Tank around level 25–27</p>
+    </div>
+    <div class="controls" aria-label="Map controls">
+      <button type="button" id="route-toggle" aria-pressed="true">Boss route</button>
+      <button type="button" id="quest-toggle" aria-pressed="true">Quest spots</button>
+      <a href="#horde-prep">Horde pickups</a>
+    </div>
+  </header>
+  <div class="layout">
+    <div>
+      <nav class="floors" id="floors" aria-label="Dungeon floors"></nav>
+      <svg id="dungeon-map" viewBox="0 0 800 600" role="group" aria-labelledby="map-title map-description">
+        <title id="map-title">Blackfathom Deeps full-clear route and quest objectives</title>
+        <desc id="map-description">Green circles mark route stops. Amber squares mark quest objectives. Pick a stop in the sidebar to switch floors.</desc>
+        <g id="map-drawing"></g>
+      </svg>
+      <footer>Approximate traces and pins. Dashed lines are detours or return paths. In-game map art © Blizzard Entertainment via <a href="https://wofwforever.com/en/dungeons/blackfathom-deeps/">WoW Forever Outpost</a> and <a href="https://github.com/qqhrqqhr2/EzWoW-DungeonRouteGuide">EzWoW-DungeonRouteGuide</a> · <a href="https://www.elitegrindlab.com/warcraft-forever/dungeons/blackfathom-deeps/">Route reference</a> · <a href="https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location">Quest reference</a></footer>
+    </div>
+    <aside class="side">
+      <section>
+        <h2>Full clear</h2>
+        <div class="list" id="boss-list"></div>
+        <p class="detail" id="boss-detail" aria-live="polite">Select a stop for directions and loot.</p>
+      </section>
+      <section class="quest">
+        <h2>Quest stops</h2>
+        <div class="list" id="quest-list"></div>
+        <p class="detail" id="quest-detail" aria-live="polite">Select an amber pin to see what to pick up or turn in.</p>
+      </section>
+    </aside>
+  </div>
+  <section class="prep" id="horde-prep">
+    <h2>Horde pickups and turn-ins</h2>
+    <div class="prep-grid"><article><h3>Approach from Zoram’gar Outpost</h3><p>Fly to Zoram’gar and follow the coast north. Enter the ruins, go down the flooded shaft, and swim through the tunnel to the portal.</p><div class="waypoint"><code>/way Ashenvale 11.6 34.3 Zoramgar Outpost</code><button type="button">Copy</button></div><div class="waypoint"><code>/way Ashenvale 14.5 14.6 Blackfathom Deeps portal</code><button type="button">Copy</button></div></article><article><h3>Trouble in the Deeps and The Essence of Aku’Mai</h3><p>Tsunaman in Sun Rock Retreat sends you to Je’neu. Pick up Essence there and collect 20 sapphires from the deposits in the approach caves.</p><div class="waypoint"><code>/way Stonetalon Mountains 47.3 64.4 Tsunaman</code><button type="button">Copy</button></div><div class="waypoint"><code>/way Ashenvale 11.6 34.3 Jeneu Sancrea</code><button type="button">Copy</button></div></article><article><h3>Allegiance to the Old Gods</h3><p>Loot the Damp Note from a Blackfathom Tide Priestess outside the instance. Turn it in to Je’neu and get the Lorgus Jett follow-up before going inside.</p><div class="waypoint"><code>/way Ashenvale 11.6 34.3 Jeneu Sancrea</code><button type="button">Copy</button></div></article><article><h3>Amongst the Ruins and Baron Aquanis</h3><p>Take Amongst the Ruins from Je’neu. Inside, loot the Fathom Core, defeat Aquanis, then use his Strange Water Globe to start the second quest. Both go back to Je’neu.</p><div class="waypoint"><code>/way Ashenvale 11.6 34.3 Jeneu Sancrea</code><button type="button">Copy</button></div></article><article><h3>Blackfathom Villainy</h3><p>Pick up inside from Argent Guard Thaelrid and bring Kelris’s head to Bashana Runetotem on Elder Rise.</p><div class="waypoint"><code>/way Thunder Bluff 70.8 33.8 Bashana Runetotem</code><button type="button">Copy</button></div></article><article><h3>Warlock only — The Orb of Soran’ruk</h3><p>Get it from Doan Karhan. Loot three fragments from BFD’s Twilight Acolytes plus the large fragment from a Shadowfang Darksoul in SFK.</p><div class="waypoint"><code>/way The Barrens 49.2 57.2 Doan Karhan</code><button type="button">Copy</button></div></article></div>
+  </section>
+  <noscript><p>Enable JavaScript to use the interactive map. The quest pickups and waypoints are listed above.</p></noscript>
+</main>
+<script>window.dungeonGuide = {
+  "floors": [
+    {
+      "label": "Outer pools",
+      "width": 1065,
+      "height": 1184,
+      "paths": [
+        [
+          [
+            54,
+            4
+          ],
+          [
+            57,
+            8
+          ],
+          [
+            57,
+            14
+          ],
+          [
+            62,
+            14
+          ],
+          [
+            69,
+            18
+          ],
+          [
+            72,
+            24
+          ],
+          [
+            75,
+            31
+          ],
+          [
+            71,
+            36
+          ],
+          [
+            63,
+            41
+          ],
+          [
+            56,
+            46
+          ],
+          [
+            53,
+            51
+          ],
+          [
+            47,
+            54
+          ],
+          [
+            43,
+            58
+          ],
+          [
+            41.2,
+            62.9
+          ],
+          [
+            37,
+            60
+          ],
+          [
+            32,
+            55
+          ],
+          [
+            22,
+            51
+          ],
+          [
+            17,
+            45
+          ],
+          [
+            13,
+            43
+          ],
+          [
+            9,
+            45
+          ],
+          [
+            5,
+            40.4
+          ],
+          [
+            9,
+            45
+          ],
+          [
+            14,
+            46
+          ],
+          [
+            23,
+            52
+          ],
+          [
+            33,
+            57
+          ],
+          [
+            36,
+            65
+          ],
+          [
+            34,
+            72
+          ],
+          [
+            28,
+            75
+          ],
+          [
+            21,
+            78
+          ],
+          [
+            29,
+            77
+          ],
+          [
+            36,
+            76
+          ],
+          [
+            40,
+            80
+          ],
+          [
+            38,
+            86
+          ],
+          [
+            41,
+            91
+          ],
+          [
+            48,
+            91
+          ],
+          [
+            55,
+            95
+          ],
+          [
+            67,
+            94
+          ],
+          [
+            75,
+            91
+          ],
+          [
+            79,
+            86
+          ],
+          [
+            81,
+            80
+          ],
+          [
+            83,
+            75
+          ],
+          [
+            81,
+            70
+          ],
+          [
+            78,
+            65
+          ],
+          [
+            73.3,
+            57.9
+          ],
+          [
+            77,
+            61
+          ],
+          [
+            80,
+            69
+          ],
+          [
+            83,
+            75
+          ],
+          [
+            89.2,
+            77.6
+          ]
+        ],
+        [
+          [
+            83,
+            75
+          ],
+          [
+            89,
+            73
+          ],
+          [
+            88.5,
+            65.2
+          ]
+        ],
+        [
+          [
+            89,
+            73
+          ],
+          [
+            94,
+            73
+          ],
+          [
+            97.3,
+            68.5
+          ]
+        ]
+      ],
+      "art": "https://wofwforever.com/assets/dungeons/blackfathom-deeps/pool.webp"
+    },
+    {
+      "label": "Moonshrine & sanctum",
+      "width": 1133,
+      "height": 746,
+      "paths": [
+        [
+          [
+            17.8,
+            1.9
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            17,
+            16
+          ],
+          [
+            15,
+            22
+          ],
+          [
+            12,
+            23
+          ],
+          [
+            13,
+            28
+          ],
+          [
+            10,
+            36
+          ],
+          [
+            5,
+            40
+          ],
+          [
+            2,
+            48
+          ],
+          [
+            4,
+            54
+          ],
+          [
+            10,
+            60
+          ],
+          [
+            15,
+            62
+          ],
+          [
+            17,
+            57
+          ],
+          [
+            20,
+            52
+          ],
+          [
+            21,
+            57
+          ],
+          [
+            21,
+            64
+          ],
+          [
+            22,
+            70
+          ],
+          [
+            25,
+            78
+          ],
+          [
+            31,
+            78
+          ],
+          [
+            37.5,
+            79.6
+          ],
+          [
+            45,
+            79
+          ],
+          [
+            51,
+            80
+          ],
+          [
+            55,
+            84
+          ],
+          [
+            62,
+            84
+          ],
+          [
+            70,
+            84
+          ],
+          [
+            78,
+            83
+          ],
+          [
+            84,
+            84
+          ],
+          [
+            90.2,
+            87.5
+          ]
+        ],
+        [
+          [
+            21,
+            57
+          ],
+          [
+            27,
+            60
+          ],
+          [
+            33,
+            64
+          ],
+          [
+            39.97,
+            60.25
+          ]
+        ],
+        [
+          [
+            21,
+            64
+          ],
+          [
+            21.23,
+            69.76
+          ]
+        ]
+      ],
+      "art": "https://wofwforever.com/assets/dungeons/blackfathom-deeps/sanctum.webp"
+    }
+  ],
+  "stops": [
+    {
+      "pin": "IN",
+      "title": "Instance portal",
+      "floor": 0,
+      "x": 54,
+      "y": 4,
+      "note": "From the coastal ruins, descend into the flooded shaft and follow the passage to the portal. Inside, follow the tunnel into the outer pools.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "1",
+      "title": "Ghamoo-ra",
+      "floor": 0,
+      "x": 41.16,
+      "y": 62.91,
+      "note": "Cross the pools to the central turtle island. Pull him clear of nearby packs.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "2",
+      "title": "Lady Sarevess",
+      "floor": 0,
+      "x": 4.96,
+      "y": 40.41,
+      "note": "Take the western naga chamber and interrupt casts when possible. Drops Naga Battle Gloves.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "3",
+      "title": "Gelihast",
+      "floor": 0,
+      "x": 73.25,
+      "y": 57.88,
+      "note": "Follow the lower loop back toward the murloc chamber. Pull packs back before engaging. Look for Blueprint: Fishing Rack.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "4",
+      "title": "Lorgus Jett",
+      "floor": 0,
+      "x": 88.5,
+      "y": 65.18,
+      "note": "Look through the eastern Twilight side passages. He can spawn in more than one spot. Needed for Allegiance to the Old Gods.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "4′",
+      "title": "Lorgus Jett alternate",
+      "floor": 0,
+      "x": 97.29,
+      "y": 68.5,
+      "note": "Check this side branch if the first Twilight room is empty.",
+      "kind": "boss",
+      "alt": true
+    },
+    {
+      "pin": "→",
+      "title": "Passage to the inner ruins",
+      "floor": 0,
+      "x": 89.15,
+      "y": 77.57,
+      "note": "Take this passage out of the outer pools, then switch to Moonshrine & sanctum on the map.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "5",
+      "title": "Old Serra’kis",
+      "floor": 1,
+      "x": 39.97,
+      "y": 60.25,
+      "note": "Optional underwater detour. Check your breath before pulling. Bands of Serra’kis and Glowing Thresher Cape are worth checking.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "6",
+      "title": "Baron Aquanis",
+      "floor": 1,
+      "x": 21.23,
+      "y": 69.76,
+      "note": "Optional Horde quest boss. Have someone on Amongst the Ruins take the Fathom Core from the submerged Fathom Stone. Loot the Strange Water Globe.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "7",
+      "title": "Twilight Lord Kelris",
+      "floor": 1,
+      "x": 37.52,
+      "y": 79.58,
+      "note": "Clear the altar room and interrupt casts when possible. Loot his head and recover mana before starting the braziers. Drops Rod of the Sleepwalker.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "8",
+      "title": "Aku’mai",
+      "floor": 1,
+      "x": 90.18,
+      "y": 87.52,
+      "note": "After the door opens, follow the passage east. Keep Aku’mai facing away from the group and handle poison as needed.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "A",
+      "title": "Argent Guard Thaelrid",
+      "floor": 0,
+      "x": 21.03,
+      "y": 77.97,
+      "note": "Detour to the southwest alcove near the turtle pool to pick up Blackfathom Villainy before Kelris. Horde turn in to Bashana in Thunder Bluff.",
+      "kind": "quest",
+      "alt": false
+    },
+    {
+      "pin": "B",
+      "title": "Lorgus Jett objective",
+      "floor": 0,
+      "x": 88,
+      "y": 74,
+      "note": "Bring Allegiance to the Old Gods from Je’neu before entering. Check the side rooms for Jett on your way to the inner floor.",
+      "kind": "quest",
+      "alt": false
+    },
+    {
+      "pin": "C",
+      "title": "Fathom Stone and Core",
+      "floor": 1,
+      "x": 18.6,
+      "y": 67,
+      "note": "Look in the water beneath the Twilight bridge. Taking the Fathom Core on Amongst the Ruins summons Aquanis. Bring the Core and the Globe quest back to Je’neu.",
+      "kind": "quest",
+      "alt": false
+    },
+    {
+      "pin": "D",
+      "title": "Four braziers",
+      "floor": 1,
+      "x": 42,
+      "y": 84,
+      "note": "After Kelris, assign one player to light the braziers one at a time. Kill each wave before lighting the next. Four waves open the way to Aku’mai.",
+      "kind": "quest",
+      "alt": false
+    }
+  ]
+};</script>
+<script src="../assets/dungeon.js"></script>
+</body>
+</html>

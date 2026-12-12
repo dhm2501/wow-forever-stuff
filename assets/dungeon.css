@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #181510; color: #f7edda; font: 15px system-ui, sans-serif; }
+main { max-width: 1320px; margin: auto; padding: 16px; }
+header, .controls, .floors, .waypoint { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+header { justify-content: space-between; margin-bottom: 14px; }
+h1 { margin: 4px 0 0; font-size: clamp(24px, 4vw, 34px); }
+h2 { margin: 0 0 8px; font-size: 17px; }
+a { color: #f4ce80; }
+button { background: #322a20; color: inherit; border: 1px solid #9e8357; border-radius: 6px; padding: 7px 10px; font: inherit; cursor: pointer; }
+button:hover, button:focus-visible, .spot[aria-current="true"] { background: #4d4030; outline: 2px solid #eacb93; outline-offset: 2px; }
+button[aria-pressed="true"] { border-color: #57ffcd; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 305px; gap: 16px; align-items: start; }
+.floors { margin-bottom: 9px; }
+.floors[hidden] { display: none; }
+svg { display: block; width: 100%; height: clamp(360px, 69vh, 840px); background: #0d1010; border-radius: 8px; }
+.side, .list { display: grid; gap: 6px; }
+.side { gap: 12px; }
+section { background: #241e16; border-radius: 8px; padding: 12px; }
+.spot { display: flex; align-items: center; gap: 8px; text-align: left; padding: 4px 6px; border-color: transparent; background: transparent; }
+.badge { display: inline-grid; place-items: center; min-width: 26px; height: 23px; border-radius: 99px; color: #12251e; background: #57ffcd; font-weight: 800; }
+.quest .badge { border-radius: 4px; background: #ffcb66; color: #261806; }
+.detail { margin: 9px 0 0; color: #f3deba; min-height: 3.5em; }
+.muted, footer { color: #ddccab; }
+header p { margin: 4px 0 0; }
+footer { margin-top: 8px; font-size: 13px; }
+.prep { margin-top: 16px; }
+.prep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; margin-top: 10px; }
+.prep article { border: 1px solid #655137; border-radius: 6px; padding: 10px; }
+.prep h3 { margin: 0; font-size: 15px; }
+.prep p { margin: 6px 0 0; }
+.waypoint { margin-top: 8px; }
+.waypoint code { overflow-wrap: anywhere; color: #f4ce80; }
+.waypoint button { font-size: 13px; padding: 3px 7px; }
+.route-outline, .route-line { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.route-outline { stroke: #15221e; stroke-width: 8; }
+.route-line { stroke: #57ffcd; stroke-width: 4; }
+.detour { stroke-dasharray: 7 7; }
+.marker { cursor: pointer; }
+.marker text { font: 800 13px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; fill: #12251e; }
+.marker .shape { stroke: #17201a; stroke-width: 2; }
+.marker.selected .shape, .marker:focus-visible .shape { stroke: white; stroke-width: 3; }
+.map-note { fill: #f3deba; font: 18px system-ui, sans-serif; text-anchor: middle; }
+@media (max-width: 785px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .side { grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr)); }
+  svg { height: clamp(290px, 55vh, 600px); }
+}

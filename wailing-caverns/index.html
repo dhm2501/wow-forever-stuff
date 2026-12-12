@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wailing Caverns · Horde dungeon guide</title>
+  <link rel="stylesheet" href="../assets/dungeon.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <a href="../">← WoW: Forever Stuff</a>
+      <h1>Wailing Caverns</h1>
+      <p class="muted">The Barrens · Horde route · Tank around level 19–22</p>
+    </div>
+    <div class="controls" aria-label="Map controls">
+      <button type="button" id="route-toggle" aria-pressed="true">Boss route</button>
+      <button type="button" id="quest-toggle" aria-pressed="true">Quest spots</button>
+      <a href="#horde-prep">Horde pickups</a>
+    </div>
+  </header>
+  <div class="layout">
+    <div>
+      <nav class="floors" id="floors" aria-label="Dungeon floors"></nav>
+      <svg id="dungeon-map" viewBox="0 0 800 600" role="group" aria-labelledby="map-title map-description">
+        <title id="map-title">Wailing Caverns full-clear route and quest objectives</title>
+        <desc id="map-description">Green circles mark route stops. Amber squares mark quest objectives. Pick a stop in the sidebar to switch floors.</desc>
+        <g id="map-drawing"></g>
+      </svg>
+      <footer>Approximate traces and pins. Dashed lines are detours or return paths. In-game map art © Blizzard Entertainment via <a href="https://wofwforever.com/en/dungeons/wailing-caverns/">WoW Forever Outpost</a> and <a href="https://github.com/qqhrqqhr2/EzWoW-DungeonRouteGuide">EzWoW-DungeonRouteGuide</a> · <a href="https://www.instancegps.app/r/wailing_caverns">Route reference</a> · <a href="https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location">Quest reference</a></footer>
+    </div>
+    <aside class="side">
+      <section>
+        <h2>Full clear</h2>
+        <div class="list" id="boss-list"></div>
+        <p class="detail" id="boss-detail" aria-live="polite">Select a stop for directions and loot.</p>
+      </section>
+      <section class="quest">
+        <h2>Quest stops</h2>
+        <div class="list" id="quest-list"></div>
+        <p class="detail" id="quest-detail" aria-live="polite">Select an amber pin to see what to pick up or turn in.</p>
+      </section>
+    </aside>
+  </div>
+  <section class="prep" id="horde-prep">
+    <h2>Horde pickups and turn-ins</h2>
+    <div class="prep-grid"><article><h3>Approach from the Crossroads</h3><p>Head southwest to the skull-shaped cave at Lushwater Oasis. Nalpak and Ebru are above the cave mouth. Mad Magglish hides in the outer caves before the portal.</p><div class="waypoint"><code>/way The Barrens 45.9 35.7 Wailing Caverns cave</code><button type="button">Copy</button></div><div class="waypoint"><code>/way The Barrens 46.0 35.7 Nalpak and Ebru above the cave</code><button type="button">Copy</button></div></article><article><h3>Leaders of the Fang</h3><p>Do Tonga’s oasis chain first. The Forgotten Pools leads to The Stagnant Oasis, then Altered Beings. Follow Hamuul Runetotem and Nara Wildmane in Thunder Bluff to the four-gem quest. Return to Nara.</p><div class="waypoint"><code>/way The Barrens 52.3 31.9 Tonga Runetotem</code><button type="button">Copy</button></div><div class="waypoint"><code>/way Thunder Bluff 75.6 31.2 Nara Wildmane</code><button type="button">Copy</button></div></article><article><h3>Serpentbloom</h3><p>Get this from Apothecary Zamah in the Pools of Vision under Spirit Rise. Gather 10 plants and return to Zamah.</p><div class="waypoint"><code>/way Thunder Bluff 23.0 21.0 Apothecary Zamah</code><button type="button">Copy</button></div></article><article><h3>Smart Drinks and Trouble at the Docks</h3><p>Mebok offers Smart Drinks after Raptor Horns. Loot six Wailing Essences from ectoplasms. Bigglefuzz wants Mad Magglish’s 99-Year-Old Port.</p><div class="waypoint"><code>/way The Barrens 62.4 37.6 Mebok Mizzyrix</code><button type="button">Copy</button></div><div class="waypoint"><code>/way The Barrens 63.0 37.6 Crane Operator Bigglefuzz</code><button type="button">Copy</button></div></article><article><h3>Deviate Hides and Deviate Eradication</h3><p>Nalpak wants 20 hides. Ebru wants seven each of Ravagers, Vipers, Shamblers and Dreadfangs. Return to the ledge above the cave mouth.</p></article><article><h3>The Glowing Shard and In Nightmares</h3><p>Use Mutanus’s shard, ask Sputtervalve about it, then visit Falla on the mountain above the cave. For Horde, her follow-up goes to Hamuul in Thunder Bluff.</p><div class="waypoint"><code>/way The Barrens 63.0 37.2 Sputtervalve</code><button type="button">Copy</button></div><div class="waypoint"><code>/way The Barrens 48.2 32.8 Falla Sagewind</code><button type="button">Copy</button></div><div class="waypoint"><code>/way Thunder Bluff 74.7 30.2 Arch Druid Hamuul Runetotem</code><button type="button">Copy</button></div></article></div>
+  </section>
+  <noscript><p>Enable JavaScript to use the interactive map. The quest pickups and waypoints are listed above.</p></noscript>
+</main>
+<script>window.dungeonGuide = {
+  "floors": [
+    {
+      "label": "Whole dungeon",
+      "width": 1200,
+      "height": 772,
+      "paths": [
+        [
+          [
+            45,
+            59.6
+          ],
+          [
+            44,
+            56
+          ],
+          [
+            44.6,
+            52
+          ],
+          [
+            43.2,
+            49
+          ],
+          [
+            37,
+            48
+          ],
+          [
+            31,
+            49
+          ],
+          [
+            31,
+            46
+          ],
+          [
+            35,
+            43
+          ],
+          [
+            40,
+            43
+          ],
+          [
+            46.1,
+            44.7
+          ],
+          [
+            42,
+            41
+          ],
+          [
+            34,
+            36
+          ],
+          [
+            29,
+            36
+          ],
+          [
+            25,
+            44
+          ],
+          [
+            19,
+            45
+          ],
+          [
+            14,
+            46
+          ],
+          [
+            12,
+            43
+          ],
+          [
+            8,
+            42
+          ],
+          [
+            6,
+            35
+          ],
+          [
+            6,
+            29
+          ],
+          [
+            12,
+            23
+          ],
+          [
+            16,
+            25
+          ],
+          [
+            16,
+            34
+          ],
+          [
+            19,
+            39
+          ],
+          [
+            14,
+            49
+          ],
+          [
+            14.6,
+            58.4
+          ],
+          [
+            14,
+            49
+          ],
+          [
+            18,
+            45
+          ],
+          [
+            25,
+            44
+          ],
+          [
+            29,
+            36
+          ],
+          [
+            38,
+            36
+          ],
+          [
+            46,
+            42
+          ],
+          [
+            51,
+            44
+          ],
+          [
+            54,
+            49
+          ],
+          [
+            61,
+            46
+          ],
+          [
+            65,
+            44
+          ],
+          [
+            69,
+            43
+          ],
+          [
+            72,
+            40
+          ],
+          [
+            70,
+            35
+          ],
+          [
+            74,
+            31
+          ],
+          [
+            78,
+            32
+          ],
+          [
+            81,
+            35
+          ],
+          [
+            84,
+            34
+          ],
+          [
+            84.9,
+            27.1
+          ],
+          [
+            87,
+            35
+          ],
+          [
+            87,
+            42
+          ],
+          [
+            84,
+            47
+          ],
+          [
+            85,
+            55
+          ],
+          [
+            94,
+            59
+          ],
+          [
+            97,
+            65
+          ],
+          [
+            95,
+            72
+          ],
+          [
+            93,
+            76
+          ],
+          [
+            92.4,
+            80.5
+          ],
+          [
+            88,
+            76
+          ],
+          [
+            84,
+            72
+          ],
+          [
+            81,
+            75
+          ],
+          [
+            77,
+            79
+          ],
+          [
+            72,
+            89
+          ],
+          [
+            66,
+            91
+          ],
+          [
+            62,
+            85
+          ],
+          [
+            59,
+            81
+          ],
+          [
+            59,
+            69
+          ],
+          [
+            56,
+            65
+          ],
+          [
+            55,
+            60
+          ],
+          [
+            60,
+            61
+          ],
+          [
+            65,
+            62
+          ],
+          [
+            69,
+            61
+          ],
+          [
+            68,
+            55
+          ],
+          [
+            61.8,
+            53
+          ],
+          [
+            55.6,
+            46.9
+          ]
+        ],
+        [
+          [
+            69,
+            43
+          ],
+          [
+            64.3,
+            32.5
+          ]
+        ],
+        [
+          [
+            55.6,
+            46.9
+          ],
+          [
+            51,
+            50
+          ],
+          [
+            49,
+            55
+          ],
+          [
+            51,
+            59
+          ],
+          [
+            49,
+            63
+          ],
+          [
+            45,
+            61
+          ],
+          [
+            45,
+            59.6
+          ]
+        ],
+        [
+          [
+            45,
+            59.6
+          ],
+          [
+            44.6,
+            52
+          ],
+          [
+            43,
+            49
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            36,
+            44
+          ],
+          [
+            33,
+            45
+          ],
+          [
+            29,
+            40
+          ],
+          [
+            27,
+            35
+          ],
+          [
+            27.2,
+            30.6
+          ],
+          [
+            32,
+            27
+          ],
+          [
+            37,
+            24
+          ],
+          [
+            37,
+            19
+          ],
+          [
+            33,
+            16
+          ],
+          [
+            30.9,
+            8
+          ]
+        ]
+      ],
+      "art": "https://wofwforever.com/assets/dungeons/wailing-caverns/main.webp"
+    }
+  ],
+  "stops": [
+    {
+      "pin": "IN",
+      "title": "Portal and Disciple of Naralex",
+      "floor": 0,
+      "x": 45,
+      "y": 59.6,
+      "note": "Inside the instance, remember this NPC. Return after all four Fanglords are dead to start the Mutanus escort.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "1",
+      "title": "Lady Anacondra",
+      "floor": 0,
+      "x": 46.15,
+      "y": 44.71,
+      "note": "Check the river chamber and the alternate pins if she is missing. Loot her Fang gem. Drops Belt of the Fang and Snake Eye Kaleidoscope.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "1′",
+      "title": "Lady Anacondra alternate",
+      "floor": 0,
+      "x": 27.2,
+      "y": 30.64,
+      "note": "Check this ledge if the main spawn is empty.",
+      "kind": "boss",
+      "alt": true
+    },
+    {
+      "pin": "1′",
+      "title": "Lady Anacondra alternate",
+      "floor": 0,
+      "x": 39.41,
+      "y": 25.98,
+      "note": "Check the northern ledge if the main spawn is empty.",
+      "kind": "boss",
+      "alt": true
+    },
+    {
+      "pin": "2",
+      "title": "Kresh",
+      "floor": 0,
+      "x": 24.85,
+      "y": 43.94,
+      "note": "Optional turtle in the river basin. Hunters may want to tame him, so check before pulling.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "3",
+      "title": "Lord Cobrahn",
+      "floor": 0,
+      "x": 14.63,
+      "y": 58.4,
+      "note": "Take the west branch and follow the winding climb. Loot the Fang gem and look for Leggings of the Fang. Retrace to the river for the east wing.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "4",
+      "title": "Lord Pythas",
+      "floor": 0,
+      "x": 84.93,
+      "y": 27.06,
+      "note": "Take the east wing. Control his nearby adds and interrupt heals when possible. Loot the Fang gem. Drops Armor of the Fang.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "5",
+      "title": "Skum",
+      "floor": 0,
+      "x": 92.42,
+      "y": 80.49,
+      "note": "Optional. Follow the east loop down to the southern chamber. Finish him if he runs.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "★",
+      "title": "Deviate Faerie Dragon",
+      "floor": 0,
+      "x": 64.3,
+      "y": 32.53,
+      "note": "Rare. Check the east-wing branch if the group wants the extra encounter.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "6",
+      "title": "Lord Serpentis",
+      "floor": 0,
+      "x": 61.77,
+      "y": 53.01,
+      "note": "Loot the last Fang gem. Drops Footpads of the Fang and the Journeyman Campfire blueprint.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "7",
+      "title": "Verdan the Everliving",
+      "floor": 0,
+      "x": 55.62,
+      "y": 46.85,
+      "note": "Pull apart from Serpentis and give the healer time to drink. Return to the Disciple after the four Fanglords. Follow your group through the return shortcut if it knows the drop.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "8",
+      "title": "Mutanus the Devourer",
+      "floor": 0,
+      "x": 30.89,
+      "y": 8.02,
+      "note": "Stay with the Disciple through the ambushes and protect him until Mutanus appears. Loot and use the Glowing Shard before leaving.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "A",
+      "title": "Leaders of the Fang gems",
+      "floor": 0,
+      "x": 36,
+      "y": 39,
+      "note": "Loot one gem from each of Anacondra, Cobrahn, Pythas and Serpentis. Check all four before the escort.",
+      "kind": "quest",
+      "alt": false
+    },
+    {
+      "pin": "B",
+      "title": "Serpentbloom and Deviate objectives",
+      "floor": 0,
+      "x": 77,
+      "y": 58,
+      "note": "Search cave edges for Serpentbloom and loot Deviate Hides as you clear. Check the four separate creature counts for Deviate Eradication before leaving.",
+      "kind": "quest",
+      "alt": false
+    },
+    {
+      "pin": "C",
+      "title": "Glowing Shard",
+      "floor": 0,
+      "x": 34.5,
+      "y": 8.9,
+      "note": "Loot it from Mutanus and use it. Speak to Sputtervalve in Ratchet, then go to Falla Sagewind above the caves for the follow-up to Hamuul.",
+      "kind": "quest",
+      "alt": false
+    }
+  ]
+};</script>
+<script src="../assets/dungeon.js"></script>
+</body>
+</html>

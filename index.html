@@ -7,12 +7,18 @@
   body { margin: 0; background: #181510; color: #f7edda; font: 17px system-ui, sans-serif; }
   main { width: min(670px, calc(100% - 36px)); margin: 12vh auto 48px; }
   h1 { font-size: clamp(30px, 6vw, 46px); }
+  nav { display: grid; gap: 12px; }
   a { display: block; padding: 16px 19px; border: 1px solid #9e8357; border-radius: 8px; background: #241e16; color: #f4ce80; }
   a:hover, a:focus-visible { outline: 2px solid #f4ce80; outline-offset: 3px; }
   span { display: block; margin-top: 5px; color: #ddccab; font-size: 15px; }
 </style>
 <main>
   <h1>WoW: Forever Stuff</h1>
-  <a href="ruins-of-lordaeron/">Ruins of Lordaeron <span>Full dungeon route and Crest locations</span></a>
+  <nav aria-label="Dungeon guides">
+    <a href="ruins-of-lordaeron/">Ruins of Lordaeron <span>Full dungeon route and Crest locations</span></a>
+    <a href="wailing-caverns/">Wailing Caverns <span>Fanglords, Mutanus escort and Horde quest pickups</span></a>
+    <a href="shadowfang-keep/">Shadowfang Keep <span>Four map sections, the Deathstalkers and the Book of Ur</span></a>
+    <a href="blackfathom-deeps/">Blackfathom Deeps <span>Horde quest pickups, Aquanis and the brazier event</span></a>
+  </nav>
 </main>
 </html>

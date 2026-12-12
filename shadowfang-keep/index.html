@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shadowfang Keep · Horde dungeon guide</title>
+  <link rel="stylesheet" href="../assets/dungeon.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <a href="../">← WoW: Forever Stuff</a>
+      <h1>Shadowfang Keep</h1>
+      <p class="muted">Silverpine Forest · Horde route · Tank around level 23–25</p>
+    </div>
+    <div class="controls" aria-label="Map controls">
+      <button type="button" id="route-toggle" aria-pressed="true">Boss route</button>
+      <button type="button" id="quest-toggle" aria-pressed="true">Quest spots</button>
+      <a href="#horde-prep">Horde pickups</a>
+    </div>
+  </header>
+  <div class="layout">
+    <div>
+      <nav class="floors" id="floors" aria-label="Dungeon floors"></nav>
+      <svg id="dungeon-map" viewBox="0 0 800 600" role="group" aria-labelledby="map-title map-description">
+        <title id="map-title">Shadowfang Keep full-clear route and quest objectives</title>
+        <desc id="map-description">Green circles mark route stops. Amber squares mark quest objectives. Pick a stop in the sidebar to switch floors.</desc>
+        <g id="map-drawing"></g>
+      </svg>
+      <footer>Approximate traces and pins. Dashed lines are detours or return paths. In-game map art © Blizzard Entertainment via <a href="https://wofwforever.com/en/dungeons/shadowfang-keep/">WoW Forever Outpost</a> and <a href="https://github.com/qqhrqqhr2/EzWoW-DungeonRouteGuide">EzWoW-DungeonRouteGuide</a> · <a href="https://www.instancegps.app/r/shadowfang_keep">Route reference</a> · <a href="https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location">Quest reference</a></footer>
+    </div>
+    <aside class="side">
+      <section>
+        <h2>Full clear</h2>
+        <div class="list" id="boss-list"></div>
+        <p class="detail" id="boss-detail" aria-live="polite">Select a stop for directions and loot.</p>
+      </section>
+      <section class="quest">
+        <h2>Quest stops</h2>
+        <div class="list" id="quest-list"></div>
+        <p class="detail" id="quest-detail" aria-live="polite">Select an amber pin to see what to pick up or turn in.</p>
+      </section>
+    </aside>
+  </div>
+  <section class="prep" id="horde-prep">
+    <h2>Horde pickups and turn-ins</h2>
+    <div class="prep-grid"><article><h3>Approach from the Sepulcher</h3><p>Ride south to Pyrewood Village. Follow the uphill path into the keep and through the doorway to the instance portal.</p><div class="waypoint"><code>/way Silverpine Forest 36.6 65.6 Shadowfang Keep approach</code><button type="button">Copy</button></div></article><article><h3>Deathstalkers in Shadowfang</h3><p>Pick up from High Executor Hadrec at the Sepulcher. Speak to Adamant in the cells and find Vincent in the courtyard. Do this before leaving the lower levels.</p><div class="waypoint"><code>/way Silverpine Forest 43.4 40.8 High Executor Hadrec</code><button type="button">Copy</button></div></article><article><h3>Arugal Must Die</h3><p>Pick up from Dalar Dawnweaver at the Sepulcher. Loot the Head of Arugal and return it to Dalar.</p><div class="waypoint"><code>/way Silverpine Forest 44.2 39.8 Dalar Dawnweaver</code><button type="button">Copy</button></div></article><article><h3>The Book of Ur</h3><p>Pick up from Keeper Bel’dugur in the Apothecarium. Loot the book in Fenrus’s room, then turn it in back at Undercity.</p><div class="waypoint"><code>/way Undercity 54.0 54.6 Keeper Beldugur</code><button type="button">Copy</button></div></article><article><h3>Warlock only — The Orb of Soran’ruk</h3><p>Doan Karhan wants a large fragment from a Shadowfang Darksoul here and three smaller fragments from Twilight Acolytes in BFD.</p><div class="waypoint"><code>/way The Barrens 49.2 57.2 Doan Karhan</code><button type="button">Copy</button></div></article></div>
+  </section>
+  <noscript><p>Enable JavaScript to use the interactive map. The quest pickups and waypoints are listed above.</p></noscript>
+</main>
+<script>window.dungeonGuide = {
+  "floors": [
+    {
+      "label": "Cells & courtyard",
+      "width": 485,
+      "height": 361,
+      "paths": [
+        [
+          [
+            89.7,
+            52.6
+          ],
+          [
+            83,
+            51
+          ],
+          [
+            78,
+            55
+          ],
+          [
+            80,
+            60
+          ],
+          [
+            85.4,
+            63.9
+          ],
+          [
+            80,
+            60
+          ],
+          [
+            78,
+            55
+          ],
+          [
+            69,
+            56
+          ],
+          [
+            66,
+            49
+          ],
+          [
+            57,
+            45
+          ],
+          [
+            47,
+            43
+          ],
+          [
+            39,
+            40
+          ],
+          [
+            33,
+            40
+          ],
+          [
+            29.8,
+            36.5
+          ],
+          [
+            27.7,
+            29.6
+          ]
+        ],
+        [
+          [
+            39,
+            40
+          ],
+          [
+            36.8,
+            51.1
+          ],
+          [
+            34.2,
+            44.6
+          ],
+          [
+            33,
+            40
+          ]
+        ],
+        [
+          [
+            29.8,
+            36.5
+          ],
+          [
+            23,
+            45
+          ],
+          [
+            20,
+            56
+          ],
+          [
+            17,
+            65
+          ],
+          [
+            13.5,
+            76.8
+          ],
+          [
+            11.1,
+            84.7
+          ]
+        ]
+      ],
+      "art": "https://wofwforever.com/assets/dungeons/shadowfang-keep/ground.webp"
+    },
+    {
+      "label": "Ramparts",
+      "width": 508,
+      "height": 451,
+      "paths": [
+        [
+          [
+            31.1,
+            43.7
+          ],
+          [
+            29,
+            50
+          ],
+          [
+            32.5,
+            58.1
+          ],
+          [
+            37,
+            63
+          ],
+          [
+            42,
+            60
+          ],
+          [
+            47,
+            53
+          ],
+          [
+            59,
+            59
+          ],
+          [
+            69.7,
+            65.2
+          ],
+          [
+            77.1,
+            64.4
+          ],
+          [
+            81,
+            59
+          ],
+          [
+            79.3,
+            52.9
+          ],
+          [
+            73,
+            49
+          ],
+          [
+            69,
+            43
+          ],
+          [
+            66.4,
+            34.6
+          ]
+        ],
+        [
+          [
+            15.2,
+            87.8
+          ],
+          [
+            12,
+            80
+          ],
+          [
+            12,
+            73
+          ],
+          [
+            12,
+            66
+          ],
+          [
+            16,
+            56
+          ],
+          [
+            17,
+            50
+          ],
+          [
+            19,
+            44
+          ],
+          [
+            23,
+            42
+          ],
+          [
+            31.1,
+            43.7
+          ]
+        ]
+      ],
+      "art": "https://wofwforever.com/assets/dungeons/shadowfang-keep/upper.webp"
+    },
+    {
+      "label": "Lower tower",
+      "width": 137,
+      "height": 183,
+      "paths": [
+        [
+          [
+            60.6,
+            69.1
+          ],
+          [
+            59,
+            71
+          ],
+          [
+            52,
+            76
+          ],
+          [
+            42,
+            76
+          ],
+          [
+            36,
+            68
+          ],
+          [
+            36,
+            59
+          ],
+          [
+            42.6,
+            53.4
+          ],
+          [
+            48,
+            44
+          ],
+          [
+            53,
+            37
+          ],
+          [
+            67.4,
+            32
+          ],
+          [
+            72.7,
+            21.5
+          ]
+        ]
+      ],
+      "art": "https://wofwforever.com/assets/dungeons/shadowfang-keep/tower.webp"
+    },
+    {
+      "label": "Upper tower",
+      "width": 219,
+      "height": 264,
+      "paths": [
+        [
+          [
+            33,
+            91
+          ],
+          [
+            35,
+            84
+          ],
+          [
+            40,
+            75
+          ],
+          [
+            41.6,
+            65.5
+          ],
+          [
+            45,
+            56
+          ],
+          [
+            47,
+            48
+          ],
+          [
+            52,
+            37
+          ],
+          [
+            55,
+            29
+          ],
+          [
+            57,
+            14.6
+          ]
+        ]
+      ],
+      "art": "https://wofwforever.com/assets/dungeons/shadowfang-keep/top.webp"
+    }
+  ],
+  "stops": [
+    {
+      "pin": "IN",
+      "title": "Instance portal",
+      "floor": 0,
+      "x": 89.69,
+      "y": 52.63,
+      "note": "From the entrance hall, take the cell corridor to Rethilgore. The courtyard opens after you free the prisoner.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "1",
+      "title": "Rethilgore",
+      "floor": 0,
+      "x": 85.38,
+      "y": 63.92,
+      "note": "Clear the cells, then speak to Deathstalker Adamant. Let him open the courtyard gate before moving on.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "2",
+      "title": "Fel Steed",
+      "floor": 0,
+      "x": 36.77,
+      "y": 51.05,
+      "note": "Optional stables pull. There can be more than one steed. Pull carefully and check for Fel Steed Saddlebags.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "2′",
+      "title": "Fel Steed alternate",
+      "floor": 0,
+      "x": 34.24,
+      "y": 44.55,
+      "note": "Another reported spot in the stable area.",
+      "kind": "boss",
+      "alt": true
+    },
+    {
+      "pin": "3",
+      "title": "Razorclaw the Butcher",
+      "floor": 0,
+      "x": 29.77,
+      "y": 36.5,
+      "note": "Cross the courtyard west and take the northwest stairs toward the kitchen. Look for the Tanning Rack blueprint.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "4",
+      "title": "Baron Silverlaine",
+      "floor": 0,
+      "x": 13.53,
+      "y": 76.8,
+      "note": "Optional dining-hall detour. Watch for Veil of Shadow, which reduces healing received.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "5",
+      "title": "Commander Springvale",
+      "floor": 1,
+      "x": 32.47,
+      "y": 58.09,
+      "note": "Take the stairs up from the keep. Pull the guards carefully and watch for the Toxin Study blueprint.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "6",
+      "title": "Odo the Blindwatcher",
+      "floor": 1,
+      "x": 77.1,
+      "y": 64.35,
+      "note": "Follow the wall walk east and clear the bats. Watch for Blindwatcher’s Sight. Continue to the lower tower afterward.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "7",
+      "title": "Fenrus the Devourer",
+      "floor": 2,
+      "x": 67.37,
+      "y": 31.97,
+      "note": "Clear the circular library. Watch for Fenrus’ Hide and Black Wolf Bracers. Stay for the voidwalkers after the kill and loot the quest book before climbing.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "8",
+      "title": "Wolf Master Nandos",
+      "floor": 3,
+      "x": 41.55,
+      "y": 65.53,
+      "note": "Deal with the wolves before pushing into Arugal’s room.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "9",
+      "title": "Archmage Arugal",
+      "floor": 3,
+      "x": 56.93,
+      "y": 14.61,
+      "note": "Regroup before the pull. Follow his teleports without breaking healer line of sight and loot his head for Dalar.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "★",
+      "title": "Deathsworn Captain",
+      "floor": 1,
+      "x": null,
+      "y": null,
+      "note": "Rare. Check the keep as you clear. The exact spawn point is unverified.",
+      "kind": "boss",
+      "alt": false
+    },
+    {
+      "pin": "A",
+      "title": "Deathstalker Adamant",
+      "floor": 0,
+      "x": 89,
+      "y": 67,
+      "note": "Speak to Adamant in the cells after Rethilgore. He opens the Horde route into the courtyard.",
+      "kind": "quest",
+      "alt": false
+    },
+    {
+      "pin": "B",
+      "title": "Deathstalker Vincent",
+      "floor": 0,
+      "x": 65,
+      "y": 51,
+      "note": "Check the courtyard near the portcullis for Vincent. Complete the Horde quest interaction before taking the stairs.",
+      "kind": "quest",
+      "alt": false
+    },
+    {
+      "pin": "C",
+      "title": "The Book of Ur",
+      "floor": 2,
+      "x": 42.62,
+      "y": 53.35,
+      "note": "Loot the book from the shelf in Fenrus’s circular room. Return it to Keeper Bel’dugur in Undercity.",
+      "kind": "quest",
+      "alt": false
+    },
+    {
+      "pin": "D",
+      "title": "Head of Arugal",
+      "floor": 3,
+      "x": 64,
+      "y": 20,
+      "note": "Loot the head after Arugal and bring it back to Dalar Dawnweaver at the Sepulcher.",
+      "kind": "quest",
+      "alt": false
+    }
+  ]
+};</script>
+<script src="../assets/dungeon.js"></script>
+</body>
+</html>
